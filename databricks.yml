@@ -1,0 +1,43 @@
+# This is a Databricks asset bundle definition for dabs_sample_multiuser.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: dabs_sample_multiuser
+  uuid: 6b8857dc-1207-4045-8f51-a721b0d7a114
+
+artifacts:
+  dabs_sample_multiuser_whl:
+    type: whl
+    build: python -m pip wheel --no-deps .
+    path: .
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      #host: https://dbc-bfeefdc7-0d24.cloud.databricks.com
+      host: https://e2-demo-field-eng.cloud.databricks.com
+      root_path: /Workspace/Users/zach.hanf@databricks.com/multiuserDABS/.bundle/${bundle.name}/${bundle.target}
+      # Artifacts (wheel files) will be uploaded to the workspace file system
+      artifact_path: /Workspace/Users/zach.hanf@databricks.com/multiuserDABS/.artifacts/${workspace.current_user.userName}/${bundle.name}/${bundle.target}
+
+
+  dev-prod:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: production
+    workspace:
+      host: https://dbc-bfeefdc7-0d24.cloud.databricks.com
+      root_path: /Shared/multiuserDABS/.bundle/${bundle.name}/${bundle.target}
+      artifact_path: /Shared/multiuserDABS/.artifacts/${bundle.name}/${bundle.target}
+    run_as:

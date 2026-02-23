@@ -1,0 +1,9 @@
+-e git+https://github.com/zachhanf/cicid-sensor-example.git@9d6d8a60bcf501fbe9f7e4988697c05ee847d449#egg=dabs_sample_multiuser
+databricks-dlt==0.2.1
+iniconfig==2.1.0
+packaging==25.0
+pluggy==1.6.0
+py4j==0.10.9.7
+Pygments==2.19.2
+pyspark==3.5.7
+pytest==8.4.2
